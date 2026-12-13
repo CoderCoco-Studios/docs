@@ -23,11 +23,19 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
+      # Token from the org's shared docs GitHub App (installed on docs and every
+      # child repo): reads private child repos and pushes the aggregated result.
+      - uses: actions/create-github-app-token@v3.4.0
+        id: app
+        with:
+          client-id: ${{ vars.DOCS_APP_CLIENT_ID }}
+          private-key: ${{ secrets.DOCS_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
       - uses: actions/checkout@v7
+        with:
+          token: ${{ steps.app.outputs.token }}
       - uses: mintlify/multirepo-action@v1
         with:
-          # Needed only if a child repository is private: a fine-grained PAT
-          # with contents: read on every child repository.
-          token: ${{ secrets.DOCS_SYNC_TOKEN || github.token }}
+          token: ${{ steps.app.outputs.token }}
           mode: push
           base-branch: main
