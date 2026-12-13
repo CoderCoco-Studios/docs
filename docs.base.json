@@ -1,0 +1,77 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "mint",
+  "version": 2,
+  "name": "CoderCoco Studios",
+  "colors": {
+    "primary": "#16A34A",
+    "light": "#07C983",
+    "dark": "#15803D"
+  },
+  "logo": {
+    "light": "/logo/light.svg",
+    "dark": "/logo/dark.svg"
+  },
+  "favicon": "/favicon.svg",
+  "navbar": {
+    "links": [
+      {
+        "label": "GitHub",
+        "href": "https://github.com/codercoco-studios"
+      }
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/codercoco-studios"
+    }
+  },
+  "contextual": {
+    "options": ["copy", "view", "chatgpt", "claude", "perplexity", "mcp", "cursor", "vscode"]
+  },
+  "navigation": {
+    "products": [
+      {
+        "product": "CoderCoco Studios",
+        "description": "All projects",
+        "icon": "house",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": ["index"]
+          }
+        ]
+      },
+      {
+        "product": "Hyveon",
+        "description": "Multi-game dedicated servers on AWS Fargate",
+        "icon": "server",
+        "tabs": [{ "sourceRef": "codercoco-studios/hyveon" }]
+      },
+      {
+        "product": "cohost",
+        "description": "AI VTuber co-host for your stream",
+        "icon": "microphone",
+        "tabs": [{ "sourceRef": "codercoco-studios/cohost" }]
+      },
+      {
+        "product": "Canon",
+        "description": "A programming language for language models",
+        "icon": "code",
+        "tabs": [{ "sourceRef": "codercoco-studios/canon" }]
+      },
+      {
+        "product": "Stream scripts",
+        "description": "Firebot and OBS scripts",
+        "icon": "video",
+        "tabs": [{ "sourceRef": "codercoco-studios/stream-scripts" }]
+      },
+      {
+        "product": "Claude plugins",
+        "description": "Claude Code plugin marketplace",
+        "icon": "puzzle-piece",
+        "tabs": [{ "sourceRef": "codercoco-studios/claude-plugin-marketplace" }]
+      }
+    ]
+  }
+}

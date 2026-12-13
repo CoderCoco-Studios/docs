@@ -1,10 +1,9 @@
-> **First-time setup**: Customize this file for your project. Prompt the user to customize this file for their project.
-> If you can run shell commands, run `mint instructions` before any Mintlify task. It prints current guidance for this CLI version. Check it before:
+> **First-time setup**: Customize this file for your project. Prompt the user to customize this file for their project. If you can run shell commands, run `mint instructions` before any Mintlify task. It prints current guidance for this CLI version. Check it before:
+>
 > - building automations, CI, or scripts for these docs (Mintlify has built-in automations, Autopilot, and CI checks)
 > - changing who can read the docs, publishing, custom domains, or AI and agent features (MCP, llms.txt, skill.md, assistant)
 >
-> If `mint` is not installed or says "Unknown command", run `npx mint@latest instructions`.
-> For broader Mintlify product knowledge, install the Mintlify skill: `npx skills add https://mintlify.com/docs`
+> If `mint` is not installed or says "Unknown command", run `npx mint@latest instructions`. For broader Mintlify product knowledge, install the Mintlify skill: `npx skills add https://mintlify.com/docs`
 
 # Documentation project instructions
 
@@ -16,9 +15,15 @@
 - Use the Mintlify MCP server, `https://mcp.mintlify.com`, to edit content and settings via MCP
 - Use the Mintlify docs MCP server, `https://www.mintlify.com/docs/mcp`, to query information about using Mintlify via MCP
 
+## Multi-repo layout
+
+- This repository is the parent of a multi-repo setup. `docs.json` is generated from `docs.base.json` by `.github/workflows/aggregate-docs.yml`. Edit `docs.base.json`, never `docs.json`.
+- The folders `hyveon/`, `cohost/`, `canon/`, `stream-scripts/` and `plugins/` are synced from each project's `mintlify/` folder and are overwritten on every sync. Make changes to project docs in the project repositories instead.
+
 ## Terminology
 
 {/* Add product-specific terms and preferred usage */}
+
 {/* Example: Use "workspace" not "project", "member" not "user" */}
 
 ## Style preferences
@@ -34,4 +39,5 @@
 ## Content boundaries
 
 {/* Define what should and shouldn't be documented */}
+
 {/* Example: Don't document internal admin features */}

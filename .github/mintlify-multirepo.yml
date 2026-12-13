@@ -1,0 +1,23 @@
+base: docs.base.json
+output: docs.json
+sources:
+  - repo: codercoco-studios/hyveon
+    path: mintlify
+    destination: hyveon
+    name: Hyveon
+  - repo: codercoco-studios/cohost
+    path: mintlify
+    destination: cohost
+    name: cohost
+  - repo: codercoco-studios/canon
+    path: mintlify
+    destination: canon
+    name: Canon
+  - repo: codercoco-studios/stream-scripts
+    path: mintlify
+    destination: stream-scripts
+    name: Stream scripts
+  - repo: codercoco-studios/claude-plugin-marketplace
+    path: mintlify
+    destination: plugins
+    name: Claude plugins
