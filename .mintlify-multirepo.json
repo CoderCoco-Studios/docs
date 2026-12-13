@@ -1,0 +1,26 @@
+{
+  "destinations": [
+    "hyveon",
+    "cohost",
+    "stream-scripts",
+    "plugins"
+  ],
+  "sources": {
+    "hyveon": {
+      "repo": "codercoco-studios/hyveon",
+      "sha": "3cb73d48fc81666cf3aa0d9d6552ff51f9d9c6bb"
+    },
+    "cohost": {
+      "repo": "codercoco-studios/cohost",
+      "sha": "4b4e1684dbff4443290487b5bc44126e3e138b9e"
+    },
+    "stream-scripts": {
+      "repo": "codercoco-studios/stream-scripts",
+      "sha": "4a7fd6e6e5e6c32529db9ea960e8ec8ca7dc043c"
+    },
+    "plugins": {
+      "repo": "codercoco-studios/claude-plugin-marketplace",
+      "sha": "1d8c1627fdd1841cdc79d453c6cf88899d788e0d"
+    }
+  }
+}

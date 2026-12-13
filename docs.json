@@ -8,35 +8,23 @@
     "light": "#07C983",
     "dark": "#15803D"
   },
-  "favicon": "/favicon.svg",
-  "navigation": {
-    "products": [
-      {
-        "product": "CoderCoco Studios",
-        "icon": "house",
-        "description": "All projects",
-        "groups": [
-          {
-            "group": "Overview",
-            "pages": [
-              "index"
-            ]
-          }
-        ]
-      }
-    ]
-  },
   "logo": {
     "light": "/logo/light.svg",
     "dark": "/logo/dark.svg"
   },
+  "favicon": "/favicon.svg",
   "navbar": {
     "links": [
       {
-        "href": "https://github.com/codercoco-studios",
-        "label": "GitHub"
+        "label": "GitHub",
+        "href": "https://github.com/codercoco-studios"
       }
     ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/codercoco-studios"
+    }
   },
   "contextual": {
     "options": [
@@ -50,9 +38,315 @@
       "vscode"
     ]
   },
-  "footer": {
-    "socials": {
-      "github": "https://github.com/codercoco-studios"
-    }
+  "navigation": {
+    "products": [
+      {
+        "product": "CoderCoco Studios",
+        "description": "All projects",
+        "icon": "house",
+        "groups": [
+          {
+            "group": "Overview",
+            "pages": [
+              "index"
+            ]
+          }
+        ]
+      },
+      {
+        "product": "Hyveon",
+        "description": "Multi-game dedicated servers on AWS Fargate",
+        "icon": "server",
+        "tabs": [
+          {
+            "tab": "Guides",
+            "groups": [
+              {
+                "group": "Getting started",
+                "pages": [
+                  "hyveon/index",
+                  "hyveon/guides/overview",
+                  "hyveon/guides/install",
+                  "hyveon/guides/setup"
+                ]
+              },
+              {
+                "group": "Day to day",
+                "pages": [
+                  "hyveon/guides/user-guide"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "App",
+            "groups": [
+              {
+                "group": "Using the app",
+                "pages": [
+                  "hyveon/app/overview",
+                  "hyveon/app/first-run-wizard"
+                ]
+              },
+              {
+                "group": "Screens",
+                "pages": [
+                  "hyveon/app/dashboard",
+                  "hyveon/app/games",
+                  "hyveon/app/infrastructure",
+                  "hyveon/app/discord",
+                  "hyveon/app/logs",
+                  "hyveon/app/costs",
+                  "hyveon/app/audit",
+                  "hyveon/app/settings"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Reference",
+            "groups": [
+              {
+                "group": "Architecture",
+                "pages": [
+                  "hyveon/reference/architecture"
+                ]
+              },
+              {
+                "group": "Components",
+                "pages": [
+                  "hyveon/reference/overview",
+                  "hyveon/reference/infra-program",
+                  "hyveon/reference/management-app",
+                  "hyveon/reference/lambdas"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Contributing",
+            "groups": [
+              {
+                "group": "Working on the code",
+                "pages": [
+                  "hyveon/contributing/maintainer-guide",
+                  "hyveon/contributing/integration-tests"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "product": "cohost",
+        "description": "AI VTuber co-host for your stream",
+        "icon": "microphone",
+        "tabs": [
+          {
+            "tab": "Guide",
+            "groups": [
+              {
+                "group": "Start here",
+                "pages": [
+                  "cohost/index",
+                  "cohost/start/what-is-cohost",
+                  "cohost/start/how-it-works",
+                  "cohost/start/glossary"
+                ]
+              },
+              {
+                "group": "Install",
+                "pages": [
+                  "cohost/guide/install/prerequisites",
+                  "cohost/guide/install/first-run",
+                  "cohost/guide/install/real-install"
+                ]
+              },
+              {
+                "group": "Connect",
+                "pages": [
+                  "cohost/guide/connect/twitch",
+                  "cohost/guide/connect/youtube",
+                  "cohost/guide/connect/discord",
+                  "cohost/guide/connect/obs",
+                  "cohost/guide/connect/avatar",
+                  "cohost/guide/connect/mcp",
+                  "cohost/guide/connect/built-in-tools"
+                ]
+              },
+              {
+                "group": "Tune",
+                "pages": [
+                  "cohost/guide/tune/personality",
+                  "cohost/guide/tune/talkativeness",
+                  "cohost/guide/tune/mood",
+                  "cohost/guide/tune/memory",
+                  "cohost/guide/tune/model",
+                  "cohost/guide/tune/voice-engine"
+                ]
+              },
+              {
+                "group": "Operate",
+                "pages": [
+                  "cohost/guide/operate/dashboard",
+                  "cohost/guide/operate/health",
+                  "cohost/guide/operate/start-stop",
+                  "cohost/guide/operate/after-stream",
+                  "cohost/guide/operate/settings"
+                ]
+              },
+              {
+                "group": "Help",
+                "pages": [
+                  "cohost/guide/troubleshooting",
+                  "cohost/guide/faq"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Build on it",
+            "groups": [
+              {
+                "group": "Developer setup",
+                "pages": [
+                  "cohost/advanced/dev-setup"
+                ]
+              },
+              {
+                "group": "Testing",
+                "pages": [
+                  "cohost/advanced/testing/index",
+                  "cohost/advanced/testing/isolated",
+                  "cohost/advanced/testing/inject",
+                  "cohost/advanced/testing/real-backends",
+                  "cohost/advanced/testing/single-pc",
+                  "cohost/advanced/testing/helpers"
+                ]
+              },
+              {
+                "group": "Extend",
+                "pages": [
+                  "cohost/advanced/extend/index",
+                  "cohost/advanced/extend/hooks",
+                  "cohost/advanced/extend/hook-server-python",
+                  "cohost/advanced/extend/hook-server-typescript",
+                  "cohost/advanced/extend/hook-server-rust",
+                  "cohost/advanced/extend/model-server",
+                  "cohost/advanced/extend/audio-in",
+                  "cohost/advanced/extend/avatar-driver",
+                  "cohost/advanced/extend/new-hook",
+                  "cohost/advanced/extend/typescript-service",
+                  "cohost/advanced/extend/rust-bus",
+                  "cohost/advanced/extend/connector-protocol"
+                ]
+              },
+              {
+                "group": "Reference",
+                "pages": [
+                  "cohost/advanced/reference/config",
+                  "cohost/advanced/reference/env",
+                  "cohost/advanced/reference/events",
+                  "cohost/advanced/reference/http",
+                  "cohost/advanced/reference/commands"
+                ]
+              },
+              {
+                "group": "Architecture",
+                "pages": [
+                  "cohost/advanced/architecture/index"
+                ]
+              }
+            ]
+          },
+          {
+            "tab": "Project",
+            "groups": [
+              {
+                "group": "Project",
+                "pages": [
+                  "cohost/project/spec-driven",
+                  "cohost/project/license",
+                  "cohost/project/contributing",
+                  "cohost/project/status"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "product": "Stream scripts",
+        "description": "Firebot and OBS scripts",
+        "icon": "video",
+        "tabs": [
+          {
+            "tab": "Docs",
+            "groups": [
+              {
+                "group": "Get started",
+                "pages": [
+                  "stream-scripts/index",
+                  "stream-scripts/install"
+                ]
+              },
+              {
+                "group": "Leaderboard",
+                "pages": [
+                  "stream-scripts/leaderboard/index",
+                  "stream-scripts/leaderboard/points",
+                  "stream-scripts/leaderboard/fishing",
+                  "stream-scripts/leaderboard/giveaway",
+                  "stream-scripts/leaderboard/ending-a-stream",
+                  "stream-scripts/leaderboard/manual-setup",
+                  "stream-scripts/leaderboard/standings-page",
+                  "stream-scripts/leaderboard/data"
+                ]
+              },
+              {
+                "group": "Countdown",
+                "pages": [
+                  "stream-scripts/countdown"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "product": "Claude plugins",
+        "description": "Claude Code plugin marketplace",
+        "icon": "puzzle-piece",
+        "tabs": [
+          {
+            "tab": "Docs",
+            "groups": [
+              {
+                "group": "Get started",
+                "pages": [
+                  "plugins/index",
+                  "plugins/installation"
+                ]
+              },
+              {
+                "group": "Plugins",
+                "pages": [
+                  "plugins/plugins/pr-watch",
+                  "plugins/plugins/model-skills",
+                  "plugins/plugins/issue-template-gate"
+                ]
+              },
+              {
+                "group": "Contributing",
+                "pages": [
+                  "plugins/contributing/adding-a-plugin",
+                  "plugins/contributing/checks"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
   }
 }
