@@ -18,7 +18,7 @@
 ## Multi-repo layout
 
 - This repository is the parent of a multi-repo setup. `docs.json` is generated from `docs.base.json` by `.github/workflows/aggregate-docs.yml`. Edit `docs.base.json`, never `docs.json`.
-- The folders `hyveon/`, `cohost/`, `canon/`, `stream-scripts/` and `plugins/` are synced from each project's `mintlify/` folder and are overwritten on every sync. Make changes to project docs in the project repositories instead.
+- The folders `hyveon/`, `cohost/`, `stream-scripts/` and `plugins/` are synced from each project's `mintlify/` folder and are overwritten on every sync. Make changes to project docs in the project repositories instead.
 
 ## Terminology
 

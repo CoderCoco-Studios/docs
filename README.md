@@ -10,7 +10,6 @@ Each project keeps its docs in a `mintlify/` folder in its own repository. The [
 | --- | --- | --- |
 | `codercoco-studios/hyveon` | `hyveon/` | `/hyveon` |
 | `codercoco-studios/cohost` | `cohost/` | `/cohost` |
-| `codercoco-studios/canon` | `canon/` | `/canon` |
 | `codercoco-studios/stream-scripts` | `stream-scripts/` | `/stream-scripts` |
 | `codercoco-studios/claude-plugin-marketplace` | `plugins/` | `/plugins` |
 
