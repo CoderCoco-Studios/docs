@@ -1,0 +1,33 @@
+name: Aggregate docs
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 * * * *"
+  repository_dispatch:
+    types: [docs-updated]
+  push:
+    branches: [main]
+    paths:
+      - docs.base.json
+      - .github/mintlify-multirepo.yml
+
+concurrency:
+  group: mintlify-multirepo
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: mintlify/multirepo-action@v1
+        with:
+          # Needed only if a child repository is private: a fine-grained PAT
+          # with contents: read on every child repository.
+          token: ${{ secrets.DOCS_SYNC_TOKEN || github.token }}
+          mode: push
+          base-branch: main
