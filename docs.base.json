@@ -55,12 +55,6 @@
         "tabs": [{ "sourceRef": "codercoco-studios/cohost" }]
       },
       {
-        "product": "Canon",
-        "description": "A programming language for language models",
-        "icon": "code",
-        "tabs": [{ "sourceRef": "codercoco-studios/canon" }]
-      },
-      {
         "product": "Stream scripts",
         "description": "Firebot and OBS scripts",
         "icon": "video",

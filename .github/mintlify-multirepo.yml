@@ -9,10 +9,6 @@ sources:
     path: mintlify
     destination: cohost
     name: cohost
-  - repo: codercoco-studios/canon
-    path: mintlify
-    destination: canon
-    name: Canon
   - repo: codercoco-studios/stream-scripts
     path: mintlify
     destination: stream-scripts
