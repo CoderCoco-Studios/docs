@@ -16,7 +16,7 @@
     },
     "stream-scripts": {
       "repo": "codercoco-studios/stream-scripts",
-      "sha": "8110d4612df7b8fc0703c90998d9d9086fd5ab92"
+      "sha": "6c0432ba2b854c9c64fa5c14395ac9893ee291ac"
     },
     "plugins": {
       "repo": "codercoco-studios/claude-plugin-marketplace",
