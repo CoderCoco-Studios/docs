@@ -295,6 +295,7 @@
                 "pages": [
                   "stream-scripts/leaderboard/index",
                   "stream-scripts/leaderboard/points",
+                  "stream-scripts/leaderboard/placement-rewards",
                   "stream-scripts/leaderboard/fishing",
                   "stream-scripts/leaderboard/giveaway",
                   "stream-scripts/leaderboard/ending-a-stream",
