@@ -305,6 +305,13 @@
                 ]
               },
               {
+                "group": "Quiz",
+                "pages": [
+                  "stream-scripts/quiz/index",
+                  "stream-scripts/quiz/manage-page"
+                ]
+              },
+              {
                 "group": "Countdown",
                 "pages": [
                   "stream-scripts/countdown"

@@ -12,11 +12,11 @@
     },
     "cohost": {
       "repo": "codercoco-studios/cohost",
-      "sha": "f73fc339537eb34a9439fe5de260e4280b7aa038"
+      "sha": "83b71e7b3a345c6b6f2308e404509ca0b8feb36a"
     },
     "stream-scripts": {
       "repo": "codercoco-studios/stream-scripts",
-      "sha": "bc660f1db36ff82c6adbb4f69b185b0cfe759ffc"
+      "sha": "5bd64ca7ce6f8332428441a406c2b4fb7a9fa59e"
     },
     "plugins": {
       "repo": "codercoco-studios/claude-plugin-marketplace",
