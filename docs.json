@@ -288,7 +288,8 @@
                 "pages": [
                   "stream-scripts/index",
                   "stream-scripts/install",
-                  "stream-scripts/app"
+                  "stream-scripts/app",
+                  "stream-scripts/troubleshooting"
                 ]
               },
               {
