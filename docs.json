@@ -287,7 +287,8 @@
                 "group": "Get started",
                 "pages": [
                   "stream-scripts/index",
-                  "stream-scripts/install"
+                  "stream-scripts/install",
+                  "stream-scripts/app"
                 ]
               },
               {
