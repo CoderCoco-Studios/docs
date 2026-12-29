@@ -8,7 +8,7 @@
   "sources": {
     "hyveon": {
       "repo": "codercoco-studios/hyveon",
-      "sha": "e96c5869766c406afe797291504529e5dbd0c493"
+      "sha": "4e7aa1539207f2a1c5604e3ffad73555237a26d2"
     },
     "cohost": {
       "repo": "codercoco-studios/cohost",
@@ -16,7 +16,7 @@
     },
     "stream-scripts": {
       "repo": "codercoco-studios/stream-scripts",
-      "sha": "5ea0cce438d5804afdcecd87531e7a4ee0c32027"
+      "sha": "98447a0b9b66043298c56014bbd66c840ce34e45"
     },
     "plugins": {
       "repo": "codercoco-studios/claude-plugin-marketplace",
