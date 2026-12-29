@@ -42,7 +42,7 @@ The page fetches once when you open it. Navigate away and back to refresh it.
 |---|---|
 | Fetch in flight | The card's normal loading placeholder, no table yet |
 | Fetch failed | `Failed to load games: <error>` in place of the table |
-| No games declared or deployed | `No games declared or deployed yet.`, with an **Add game** button beneath it (hidden while a resumed draft is open) |
+| No games declared or deployed | `No games declared or deployed yet.`, with an **Add game** button beneath it |
 
 ### Status chips
 
@@ -65,7 +65,7 @@ The [pending-changes banner](/hyveon/app/dashboard#the-pending-changes-banner) s
 
 ## Adding a game
 
-**Add game** opens a six-step dialog titled **Add a game server**, with the current step shown as `Step 1 of 6: Identity`.
+**Add game** opens a six-step dialog titled **Add a game server**, with the current step shown as `Step 1 of 6: Identity`. If you have an unfinished draft, it opens on that draft instead, at the step you left off on (see [Draft autosave](#draft-autosave)).
 
 ![The Add game wizard on its Identity step, with Name, Image and Connect message fields and Back/Next buttons](/hyveon/images/app/games-add-wizard.png)
 
@@ -113,12 +113,14 @@ Selecting `ICMP` for a row relabels the numeric field **ICMP type** instead of *
 
 An `icmp` entry cannot be combined with `https: true` on the same game — the existing rule that a port on an HTTPS game must be `tcp` or `udp` still applies (see below), so switching a game to HTTPS with an ICMP row declared blocks the step.
 
-Two collision checks run continuously:
+Listing the same port twice in one game is a hard block: `Port 25565/tcp collides with ports[0] in the same game server.`
 
-- Against the other ports in this same game: `Port 25565/tcp collides with ports[0] in the same game server.`
-- Against every other declared game: `Port 25565/tcp collides with existing game "minecraft".`
+Different games **can** use the same port, even while both are running, because each game runs with its own IP address and hostname. All games do share one firewall, though, so a port that is `Public` in one game and `VPC-only` in another is open to the internet for both. The row shows an amber warning when that applies, and you can still continue:
 
-Both are hard blocks. The cross-game check exempts `icmp`: the same pair (e.g. `8/icmp`) is allowed on more than one game as long as every declaration shares the same effective visibility — the security group dedupes identical `icmp` rules into one, so there's nothing to collide over. A visibility mismatch is still rejected, naming both games: `Port 8/icmp on game "minecraft" conflicts with existing game "palworld": effective visibility must match across games for icmp entries (one is "public", the other "internal").` A repeated `icmp` pair within the *same* game still hits the first (same-game) check above. Note that zero ports is technically allowed by the wizard — you can advance without adding any — but a server with no declared ports will not be reachable.
+- You choose `Public` and another game has it as `VPC-only`: `Port 7777/udp is VPC-only in "satisfactory". All games share one firewall, so making it public here also opens it to the internet for "satisfactory".`
+- You choose `VPC-only` and another game has it as `Public`: `Port 7777/udp is public in "satisfactory". All games share one firewall, so it stays open to the internet for this game too.`
+
+This applies to `ICMP` rows as well. Note that zero ports is technically allowed by the wizard — you can advance without adding any — but a server with no declared ports will not be reachable.
 
 Below the port rows, an **Enable HTTPS (Caddy sidecar)** checkbox sets the game's `https` flag. Checking it shows an amber warning: enabling HTTPS opens ports 443 and 80 to the internet for the **whole stack**, not only this game; the web port is not directly reachable from outside (it is reached through the sidecar on 443); additional ports follow their own visibility; and on first boot the task performs a Let's Encrypt (ACME) issuance, which requires the game's hostname to resolve to the running task.
 
@@ -282,7 +284,7 @@ On the Review step, Submit is disabled unless the whole draft is clean.
 
 If the server rejects the submission, the dialog stays open with your draft intact and jumps to the earliest step that has a problem, with the message rendered against the offending field. When the problems span more than one step, a banner above the step lists every affected step so you can visit each one.
 
-The wizard checks name and port collisions against the games already declared. If that list cannot be loaded, a banner at the top of the dialog says so and those collisions are only caught when you submit.
+The wizard compares the name and ports with the games already declared. If that list cannot be loaded, a banner at the top of the dialog says so: name and HTTPS port conflicts are then only caught when you submit, and mixed port visibility is not checked at all.
 
 ### Draft autosave
 
@@ -290,21 +292,21 @@ Once you start typing, the wizard autosaves your in-progress draft — field val
 
 Autosave is best-effort, not guaranteed: it's written to local disk via the same store as the rest of the app's settings, and a save that fails (disk full, permissions, or any other write error) is logged and silently dropped rather than retried or surfaced to you — the wizard never interrupts you mid-edit over it. In the normal case, the debounce-plus- flush-on-close behavior above means you'd lose at most a few seconds of typing, but a persistently unwritable store means autosave doesn't help at all for that session.
 
-Environment variable values and file-seed contents you type in are **not** included in what's autosaved or restored — see [Draft resume and secrets](#draft-resume-and-secrets) below.
+Environment variable values, file-seed contents and health-check credentials you type in are **not** restored when you reopen a draft — see [Draft resume and secrets](#draft-resume-and-secrets) below.
 
-The draft is saved by the Electron **main** process, not kept in the page's own React state — so it survives more than just navigating away and back. Quitting and relaunching the whole app still leaves it in place. The next time you open the Games page, an orange banner appears above the table:
+The draft is saved by the Electron **main** process, not kept in the page's own React state — so it survives more than just navigating away and back. Quitting and relaunching the whole app still leaves it in place. As soon as you close the wizard, and each time you open the Games page, an orange banner appears above the table:
 
 > Unfinished draft: `<name>` — **Resume** / **Discard**
 
 **Resume** reopens the wizard pre-filled at the step you left off on. **Discard** deletes the saved draft and hides the banner without opening the wizard; if the delete fails, an error toast says so and the banner stays. The banner never opens the wizard on its own — resuming is always something you click.
 
-There is only one draft slot: starting a second add-game draft (via Discard, then Add game again) overwrites whatever was saved before. Submitting successfully clears the saved draft along with the in-memory one; a failed submission (validation, conflict, or server error) leaves it in place so you can retry. If the saved entry is ever unreadable — for example after an app update changes its shape — it's treated as if no draft exists: the Games page loads normally and no banner appears.
+There is only one draft slot. While it holds a readable draft, **Add game** reopens that draft, the same as **Resume**, so a new game can't overwrite it. To start a different game, click **Discard** first. Submitting successfully clears the saved draft along with the in-memory one; a failed submission (validation, conflict, or server error) leaves it in place so you can retry. If you close the wizard while a submission is still running, the draft is kept even if the game is then created; click **Discard** to remove it. If the saved entry is ever unreadable — for example after an app update changes its shape — it's treated as if no draft exists: the Games page loads normally, no banner appears, and **Add game** opens a blank form whose first edit replaces the unreadable entry.
 
 This persistence is specific to the **add**-game wizard. The [edit-game form](#editing-a-game) does not autosave a draft, because it is always re-seeded from the live declared configuration when you open it — there is nothing to recover that reopening the form doesn't already give you.
 
 #### Draft resume and secrets
 
-Environment variable values (the Environment step), file-seed contents (the Storage step's file rows), and every health-check credential field — ARN, username, password, token (the Networking step's health-check block) — are never included in a resumed draft — only the variable/file *names*, the chosen credential type, and whether a credential is set, come back. If you'd typed a database password, a health-check credential ARN or basic/bearer credential, or other sensitive value before closing, you'll need to re-enter it after clicking Resume. This is deliberate: those fields are the most likely to hold something you'd consider a secret, so the app strips them out of what's read back to the wizard rather than round-tripping them through the Electron IPC layer on every resume.
+Environment variable values (the Environment step), file-seed contents (the Storage step's file rows), and every health-check credential field — ARN, username, password, token (the Networking step's health-check block) — are never included in a resumed draft — only the variable/file *names*, the chosen credential type, and whether a credential is set, come back. If you'd typed a database password, a health-check credential ARN or basic/bearer credential, or other sensitive value before closing, you'll need to re-enter it after reopening the draft. This is deliberate: those fields are the most likely to hold something you'd consider a secret, so the app strips them out of what's read back to the wizard rather than round-tripping them through the Electron IPC layer on every resume.
 
 ## The game detail screen
 
@@ -491,7 +493,7 @@ Above the save button:
 > Saving only updates `deployment-config.json` — visit **Infrastructure** to
 > apply this change to the live server.
 
-**Save changes** writes the versioned JSON configuration object (`deployment-config.json`, in your S3 configuration bucket) and returns you to the read-only view with the new values — it does **not** touch AWS by itself. A separate plan/apply run from the [Infrastructure](/hyveon/app/infrastructure) page is still required to make the change live, the same as adding a game. Ports declared in this form are checked against every *other* game, so a game never collides with itself.
+**Save changes** writes the versioned JSON configuration object (`deployment-config.json`, in your S3 configuration bucket) and returns you to the read-only view with the new values — it does **not** touch AWS by itself. A separate plan/apply run from the [Infrastructure](/hyveon/app/infrastructure) page is still required to make the change live, the same as adding a game. Ports declared in this form are compared with every *other* game's, with the same visibility warning as the wizard; if the other games cannot be loaded, a banner says so.
 
 ## Removing a game
 
